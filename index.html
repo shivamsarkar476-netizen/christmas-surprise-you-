@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b16">
+<title>A Little Christmas Surprise</title>
+<style>
+:root{--bg:#061812;--gold:#e8c77a;--cream:#fff5df;--muted:#c6cbbd;--red:#8f2634}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#173b2b 0%,#091d17 48%,#040d0b 100%);color:var(--cream);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.flake{position:absolute;top:-12px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px);opacity:.15}}
+.wrap{width:min(920px,92%);margin:auto}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:72px 18px 54px;position:relative}
+.hero:before{content:"";position:absolute;width:min(75vw,550px);height:min(75vw,550px);border:1px solid #d9bd7540;border-radius:50%;box-shadow:0 0 100px #caa85b18,inset 0 0 80px #caa85b10}
+.eyebrow{letter-spacing:.35em;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--gold)}
+h1{font-size:clamp(43px,9vw,82px);font-weight:400;line-height:.98;margin:24px 0;color:#fff4dc;text-shadow:0 5px 35px #000}
+h1 em{color:var(--gold);font-weight:400}
+.hero p{max-width:510px;color:var(--muted);font-size:17px;line-height:1.7;margin:18px auto 28px}
+.btn{border:1px solid var(--gold);background:linear-gradient(135deg,#d8b96c,#a77c37);color:#102017;padding:14px 24px;border-radius:3px;font: bold 11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 30px #0005}
+.btn.secondary{background:transparent;color:var(--gold);box-shadow:none}
+section{padding:78px 0}
+.section-head{text-align:center;margin-bottom:34px}
+.section-head h2{font-size:clamp(30px,6vw,48px);font-weight:400;margin:12px 0}
+.section-head p{color:var(--muted);font:14px Arial,sans-serif;line-height:1.7}
+.card{background:linear-gradient(145deg,#ffffff0d,#ffffff04);border:1px solid #d9bd7538;padding:clamp(22px,5vw,42px);box-shadow:0 18px 60px #0004}
+.gift-area{text-align:center}
+.gift{font-size:90px;display:inline-block;cursor:pointer;filter:drop-shadow(0 12px 20px #0008);transition:transform .3s}
+.gift:hover{transform:translateY(-8px) rotate(-4deg)}
+.hidden{display:none!important}
+.letter{max-width:680px;margin:28px auto 0;text-align:left;line-height:1.9;color:#f3e8ce;font-size:17px}
+.letter .salute{font-size:27px;color:var(--gold);font-style:italic}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.photo{aspect-ratio:4/5;border:1px solid #d9bd7555;background:linear-gradient(145deg,#244b38,#101e18);display:grid;place-items:center;overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo span{font:11px Arial,sans-serif;letter-spacing:.15em;color:#e8d9b4;text-align:center;padding:12px;z-index:1;text-shadow:0 2px 6px #000}
+.quote{text-align:center;font-size:clamp(23px,5vw,36px);line-height:1.5;color:#f7e8c4;font-style:italic}
+.quote span{color:var(--gold)}
+footer{text-align:center;padding:48px 16px 65px;color:#aeb9a9;font:11px Arial,sans-serif;letter-spacing:.16em}
+.music{position:fixed;right:16px;bottom:16px;z-index:8;border:1px solid #d9bd7580;background:#0a2019eF;color:var(--gold);padding:12px 15px;border-radius:30px;font:11px Arial,sans-serif;letter-spacing:.1em;cursor:pointer}
+@media(max-width:600px){.photos{gap:8px}.photo{aspect-ratio:3/4}.letter{font-size:16px}.hero p{font-size:15px}}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<header class="hero">
+ <div class="wrap">
+  <div class="eyebrow">A small surprise • Christmas</div>
+  <h1>For <em>Someone</em><br>Special</h1>
+  <p>Some moments feel a little more magical when they are shared. This little page is made to send you warmth, joy, and a touch of Christmas magic.</p>
+  <button class="btn" onclick="document.getElementById('surprise').scrollIntoView({behavior:'smooth'})">Open your surprise ↓</button>
+ </div>
+</header>
+<main>
+<section id="surprise">
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">A gift from the heart</div><h2>A little something for you</h2><p>Tap the gift to reveal your Christmas note.</p></div>
+  <div class="card gift-area">
+   <div class="gift" role="button" tabindex="0" aria-label="Open gift" onclick="openGift()" onkeydown="if(event.key==='Enter'||event.key===' '){openGift()}">🎁</div>
+   <div class="eyebrow">Made with care by Shivam</div>
+   <div id="letter" class="letter hidden">
+    <div class="salute">Dear Someone Special,</div>
+    <p>Wishing you a Christmas filled with peaceful moments, genuine smiles, and little things that make life beautiful.</p>
+    <p>May the coming days bring you new reasons to feel happy, people who make you feel valued, and memories worth keeping. Thank you for being a lovely part of this year.</p>
+    <p>Stay happy, keep shining, and have a truly wonderful Christmas.</p>
+    <p style="color:var(--gold);font-style:italic">With warm wishes,<br>Shivam ✨</p>
+   </div>
+  </div>
+ </div>
+</section>
+<section>
+ <div class="wrap">
+  <div class="section-head"><div class="eyebrow">Little memories</div><h2>Moments to remember</h2><p>Add three pictures that make this page yours.</p></div>
+  <div class="photos">
+   <div class="photo"><img src="photo-1.jpg" alt="" onerror="this.style.display='none'"><span>PHOTO ONE</span></div>
+   <div class="photo"><img src="photo-2.jpg" alt="" onerror="this.style.display='none'"><span>PHOTO TWO</span></div>
+   <div class="photo"><img src="photo-3.jpg" alt="" onerror="this.style.display='none'"><span>PHOTO THREE</span></div>
+  </div>
+ </div>
+</section>
+<section>
+ <div class="wrap card">
+  <div class="quote">“May your days be merry, your heart be light, and your year ahead be filled with <span>beautiful beginnings.</span>”</div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="eyebrow">Merry Christmas</div>
+ <p>CRAFTED WITH WARM WISHES BY SHIVAM</p>
+</footer>
+<audio id="bgmusic" src="music.mp3" loop preload="none"></audio>
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ &nbsp; PLAY MUSIC</button>
+<script>
+function openGift(){document.getElementById('letter').classList.remove('hidden');document.querySelector('.gift').textContent='💝';}
+async function toggleMusic(){const a=document.getElementById('bgmusic'),b=document.getElementById('musicBtn');if(a.paused){try{await a.play();b.textContent='♫  PAUSE MUSIC'}catch(e){b.textContent='ADD music.mp3 FIRST'}}else{a.pause();b.textContent='♫  PLAY MUSIC'}}
+const snow=document.getElementById('snow');for(let i=0;i<42;i++){let f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'·';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*13)+'px';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';snow.appendChild(f)}
+</script>
+</body>
+</html>
